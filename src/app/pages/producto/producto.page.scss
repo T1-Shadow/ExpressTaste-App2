@@ -1,0 +1,137 @@
+.contenido-productos {
+  --padding-bottom: 40px;
+  --padding-top: 10px;
+  --padding-start: 10px;
+  --padding-end: 10px;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 5px;
+  justify-items: center;
+  margin-top: 15px;
+}
+
+.producto-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 420px;
+  width: 100%;
+  margin: 10px 8px;
+  max-width: 250px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.imgProducto {
+  height: 100px;
+  width: 75%;
+  object-fit: contain;
+  margin: 10px auto;
+  border-radius: 12px;
+  display: block;
+}
+
+ion-card-header {
+  margin-top: 8px;
+}
+
+ion-card-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+ion-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 0 10px;
+}
+
+ion-footer, ion-toolbar, ion-col, ion-row {
+  pointer-events: auto !important;
+  z-index: 9999 !important;
+}
+
+.descripcion {
+  flex-grow: 1;
+  font-size: 14px;
+  color: #000000;
+  margin-top: 4px;
+}
+
+.card-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-bottom: 12px;
+}
+
+.boton-agregar {
+  width: 90%;
+  --background: #a10539;
+  color: #fff;
+  margin-top: 10px;
+}
+
+.botones-cantidad {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.botonCantidad {
+  --background: #a10539;
+  color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.numeroCantidad {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+  height: 32px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.boton-agregar {
+  width: 90%;
+  --background: #a10539;
+  color: #fff;
+}
+
+.toast-centrado {
+  --width: 250px;
+  --border-radius: 12px;
+  --font-size: 14px;
+  text-align: center;
+  margin-top: 10px;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  position: fixed !important;
+  z-index: 999;
+}
+
+.boton-agregar-todo {
+  --background: #a10539;
+  color: #fff;
+  margin: 10px auto;
+  width: 90%;
+  font-weight: bold;
+  border-radius: 12px;
+}

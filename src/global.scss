@@ -34,4 +34,36 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+// @import "@ionic/angular/css/palettes/dark.system.css";
+
+.centrado {
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.blanco {
+    color: #ffffff;
+}
+
+.fondoMain {
+    --background: #a10539;
+}
+
+ion-footer {
+    transition: opacity 0.1 ease-in-out;
+    opacity: 1;
+}
+
+ion-footer ion-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+ion-footer ion-img {
+    max-width: 250px;
+    height: auto;
+}
+
+
+

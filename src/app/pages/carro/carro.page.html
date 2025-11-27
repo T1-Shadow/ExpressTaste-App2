@@ -1,0 +1,47 @@
+<ion-content [fullscreen]="true" class="contenido-productos" style="--background: #F5F5DC;">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Carro de compra</ion-card-title>
+      <ion-card-subtitle>Tus elecciones:</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content *ngIf="carrito.length === 0">
+      <p class="ion-text-center">Tu carrito está vacío 🛒</p>
+    </ion-card-content>
+
+    <ion-card-content *ngIf="carrito.length > 0">
+      <ion-list *ngFor="let producto of carrito">
+        <ion-item>
+          <ion-thumbnail slot="start">
+            <img alt="{{ producto.nombre }}" [src]="producto.imagen.replace('http://', 'https://')" />
+          </ion-thumbnail>
+          <ion-label>{{ producto.nombre }} ({{ producto.cantidad }})
+            <br>
+            ${{ producto.precio }}
+          </ion-label>
+          <ion-button color="danger" (click)="eliminarProducto(producto)">
+            <ion-icon name="trash"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </ion-list>
+      <ion-button class="fondoMain" expand="block" (click)="generarTransaccion();">Pagar Pedido</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="blanco" style="height: 70px; padding: 0; --background: #a10539;">
+    <ion-grid>
+      <ion-row class="ion-align-items-center ion-justify-content-around">
+        <ion-col size="6" class="ion-text-center" (click)="navegarMenu();">
+          <ion-icon name="restaurant" size="large"></ion-icon>
+          <div>Menú</div>
+        </ion-col>
+        <ion-col size="6" class="ion-text-center">
+          <ion-icon name="basket" size="large"></ion-icon>
+          <div>Carrito</div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

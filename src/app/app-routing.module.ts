@@ -3,13 +3,33 @@ import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
-    path: 'home',
-    loadChildren: () => import('./home/home.module').then( m => m.HomePageModule)
+    path: '',
+    redirectTo: 'inicio',
+    pathMatch: 'full'
   },
   {
-    path: '',
-    redirectTo: 'home',
-    pathMatch: 'full'
+    path: 'inicio',
+    loadChildren: () => import('./pages/inicio/inicio.module').then( m => m.InicioPageModule)
+  },
+  {
+    path: 'principal',
+    loadChildren: () => import('./pages/principal/principal.module').then( m => m.PrincipalPageModule)
+  },
+  {
+    path: 'producto',
+    loadChildren: () => import('./pages/producto/producto.module').then( m => m.ProductoPageModule)
+  },
+  {
+    path: 'carro',
+    loadChildren: () => import('./pages/carro/carro.module').then( m => m.CarroPageModule)
+  },
+  {
+    path: 'mesas',
+    loadChildren: () => import('./pages/mesas/mesas.module').then( m => m.MesasPageModule)
+  },
+  {
+    path: 'comprobante',
+    loadChildren: () => import('./pages/comprobante/comprobante.module').then( m => m.ComprobantePageModule)
   },
 ];
 

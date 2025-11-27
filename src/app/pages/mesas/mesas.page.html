@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar style="color: #FFF" class="fondoMain">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Mesas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="mesas.length > 0" class="productos-grid-mesa">
+    <ion-card
+      class="cardColor producto-card-mesas centrado"
+      *ngFor="let mesa of mesas"
+      (click)="navegarInvitado(mesa.restaurante, mesa.id)"
+    >
+      <ion-card-header>
+        <ion-card-title>Mesa {{ mesa.numero }}</ion-card-title>
+        <ion-card-subtitle>Negocio: {{ mesa.restaurante }}</ion-card-subtitle>
+      </ion-card-header>
+    </ion-card>
+  </div>
+</ion-content>

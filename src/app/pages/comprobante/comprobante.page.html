@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar class="fondoMain">
+    <ion-title class="blanco">Comprobante de Pago</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding" style="--background: #F5F5DC;">
+
+  <ion-card *ngIf="pago">
+    <ion-card-header>
+      <ion-card-title>Pago Aprobado! 😎</ion-card-title>
+      <ion-card-subtitle>Transacción: {{ pago.token_ws || pago.TBK_TOKEN }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p><strong>Monto total:</strong> ${{ total }}</p>
+      <p><strong>Fecha:</strong> {{ fechaHoy }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="pedidos.length > 0">
+    <ion-card-header>
+      <ion-card-title>Productos comprados</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let item of pedidos">
+          <ion-thumbnail slot="start">
+            <img [src]="item.imagen.replace('http://','https://')" alt="{{ item.nombre }}">
+          </ion-thumbnail>
+          <ion-label>
+            {{ item.nombre }} ({{ item.cantidad }})
+            <br>
+            ${{ item.precio }} c/u
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" class="fondoMain" (click)="navegarPrincipal()">
+    Volver al Menú
+  </ion-button>
+
+</ion-content>

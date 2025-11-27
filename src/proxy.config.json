@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://webpay3gint.transbank.cl/rswebpaytransaction/api/webpay/v1.2/transactions",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api": "" }
+  }
+}

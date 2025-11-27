@@ -1,0 +1,41 @@
+.categorias-card {
+    margin-left: 20px;
+    border-radius: 7px;
+    padding: 0;
+    background: #F5F5DC;
+    width: 20%;
+}
+
+.productos-grid-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 50px;
+    padding-top: 15px;
+    gap: 10px;
+}
+
+.producto-card-categorias {
+    background: #FFFF;
+    width: 32%;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #000;
+}
+
+.titulo-centro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.titulo-centro h2 {
+    background: #a10539;
+    color: #FFF;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}

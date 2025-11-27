@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar style="color: #FFF" class="fondoMain">
+    <ion-title>Productos de {{ categoriaNombre }} </ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/mesas"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="contenido-productos" style="--background: #F5F5DC;" [fullscreen]="true">
+  <div>
+    <div *ngIf="tieneProductosSeleccionados()" style="text-align: center; margin-top: 15px;">
+      <ion-button class="boton-agregar-todo" expand="block" (click)="agregarTodosAlCarro()">
+        Agregar todo al carrito 🛒
+      </ion-button>
+    </div>
+    <div *ngIf="productos.length > 0" class="productos-grid">
+      <ion-card class="producto-card" *ngFor="let producto of productos">
+        <img class="imgProducto" [src]="producto.imagen.replace('http://', 'https://')" alt="{{ producto.nombre }}" />
+
+        <ion-card-header>
+          <ion-card-title>{{ producto.nombre }}</ion-card-title>
+          <ion-card-title>${{ producto.precio }}</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="descripcion">
+            {{ producto.detalle }}
+          </div>
+
+          <div class="card-bottom">
+            <div class="botones-cantidad">
+              <ion-button class="botonCantidad" (click)="restarTotal(producto)">−</ion-button>
+                <span class="numeroCantidad"> {{ producto.cantidad }} </span>
+              <ion-button class="botonCantidad" (click)="sumarTotal(producto)">+</ion-button>
+            </div>
+
+            <ion-button class="boton-agregar" [disabled]="producto.cantidad === 0" (click)="agregarCarro(producto)">
+              Agregar &nbsp;&nbsp; <span id="total">${{ producto.total }}</span>
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar class="blanco" style="height: 70px; padding: 0; --background: #a10539;">
+    <ion-grid>
+      <ion-row class="ion-align-items-center ion-justify-content-around">
+        <ion-col size="6" class="ion-text-center" (click)="navegarMenu();">
+          <ion-icon name="restaurant" size="large"></ion-icon>
+          <div>Menú</div>
+        </ion-col>
+        <ion-col size="6" class="ion-text-center" (click)="navegarCarro();">
+          <ion-icon name="basket" size="large"></ion-icon>
+          <div>Carrito</div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </ion-toolbar>
+</ion-footer>

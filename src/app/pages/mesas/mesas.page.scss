@@ -1,0 +1,19 @@
+.productos-grid-mesa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 10px;
+    padding-bottom: 180px;
+    gap: 10px;
+}
+
+.producto-card-mesas {
+    width: 30%;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #000;
+}
+
+.cardColor {
+    background: #f0f3f1;
+}

@@ -1,0 +1,18 @@
+<ion-content [fullscreen]="true" class="fondo" scrollY="false">
+  <ion-card class="cardMain centrado">
+    <ion-card-header>
+      <ion-card-title class="centrado">
+        <img class="imgLogo" src="assets/Express-Logo.webp" alt="">
+      </ion-card-title>
+      <ion-card-subtitle class="colorFuente">
+        <h3>¡Bienvenido!</h3>
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-input class="colorFuente inputCode" fill="solid" placeholder="Introduce el código" [(ngModel)]="codigo"></ion-input>
+      <ion-button expand="block" (click)="validarRestaurante(codigo)" class="boton">Ingresar</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+
